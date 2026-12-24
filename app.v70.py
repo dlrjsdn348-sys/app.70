@@ -209,7 +209,10 @@ def use_postgres() -> bool:
 def _pg_connect():
     import psycopg
     from psycopg.rows import dict_row
+    from urllib.parse import urlparse
     url = _get_supabase_db_url()
+    parsed = urlparse(url)
+    print(f"[DB_DEBUG] host={parsed.hostname} port={parsed.port} user={parsed.username}", flush=True)
     return psycopg.connect(url, row_factory=dict_row, autocommit=False)
 
 
